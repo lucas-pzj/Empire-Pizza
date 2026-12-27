@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script>try{if(parent!==window&&parent.MEGA8)parent.MEGA8.prete(window,"piz");else if(parent!==window&&parent.QG8)parent.QG8.prete(window,"piz")}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Empire Pizza</title>
+<meta name="claude:search" content="Jeu de gestion et de simulation de vie sur la pizza, au tour par tour, un mois à la fois. Quatre départs : livreur en scooter, apprenti pizzaïolo, camion pizza, héritier de la pizzeria. On invente ses pizzas dans un labo qui les dessine et les note, on gagne la ville quartier par quartier avec ses scooters, on fait des tournées, des concours jusqu’au championnat du monde, et on choisit entre artisan et industriel. Jeu de la série Empire, façon tycoon de pizzeria et BitLife.">
+<meta name="description" content="Une boule de pâte, un four, une ville affamée.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b78b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Empire Pizza">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600;700&family=Unbounded:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fdf3df,#0f1a22);--card:light-dark(#ffffff,#1a2934);--card2:light-dark(#fff9ec,#243744);--line:light-dark(#ecdcbd,#3c5363);
+--ink:light-dark(#2a1a10,#fdf3e2);--mut:light-dark(#735c48,#bccbd4);--hd:light-dark(#0a6399,#86d0f7);
+--pl:#0b78b8;--pl2:#075a8c;--or:#cf3720;--or2:#932010;--orl:light-dark(#b82d18,#ffab98);--ok:light-dark(#1b7a45,#6fd79b);--bad:light-dark(#b8232f,#ff9088);--empty:light-dark(#dccaa8,#4a6170);--rec:#e2323f;--gold:#e2a51c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden}
+html{background-color:var(--card)}html.app{background-color:#0b78b8}
+@media (display-mode:standalone){html{background-color:#0b78b8}}
+html.app.strip,html.strip{background-color:var(--card)}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.scroller{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none}
+body{color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+h1,h2,h3{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.boot{margin:auto;color:var(--mut);font:italic 800 26px 'Barlow Condensed',sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>
+/* Appli écran d'accueil iPhone : repère si iOS laisse une bande vide sous la page, pour caler la barre du bas */
+(function () {
+  var H = document.documentElement;
+  function envTop() { var d = document.createElement('div'); d.style.cssText = 'position:fixed;top:0;left:0;width:1px;visibility:hidden;pointer-events:none;height:env(safe-area-inset-top,0px)'; document.body.appendChild(d); var h = d.getBoundingClientRect().height; d.remove(); return h; }
+  function fit() {
+    var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; H.classList.toggle('app', !!app); var strip = false;
+    if (app) { var full = innerHeight >= innerWidth ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height); strip = envTop() > 20 && full - innerHeight > 20; }
+    H.classList.toggle('strip', strip);
+  }
+  try { fit(); } catch (e) {}
+  addEventListener('resize', fit); addEventListener('orientationchange', function () { setTimeout(fit, 350); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+  setTimeout(fit, 400); setTimeout(fit, 1500);
+})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=202612272100">
+<div id="metaux"></div>
+<div id="app"><div class="boot">On allume le four…</div></div>
+<div id="modal" hidden></div>
+<div id="game" hidden></div>
+<div id="toast" aria-live="polite"></div>
+<script src="js/data.js?v=202612272100"></script>
+<script src="js/core.js?v=202612272100"></script>
+<script src="js/art.js?v=202612272100"></script>
+<script src="js/sound.js?v=202612272100"></script>
+<script src="js/pizza.js?v=202612272100"></script>
+<script src="js/sim.js?v=202612272100"></script>
+<script src="js/gens.js?v=202612272100"></script>
+<script src="js/jeux.js?v=202612272100"></script>
+<script src="js/events.js?v=202612272100"></script>
+<script src="js/ui.js?v=202612272100"></script>
+<script src="js/tabs.js?v=202612272100"></script>
+<script>window.FAM8_K="piz"</script>
+<script src="js/famille-textes.js?v=202612272100"></script>
+<script src="js/famille.js?v=202612272100"></script>
+<script src="js/main.js?v=202612272100"></script>
+</body>
+</html>
