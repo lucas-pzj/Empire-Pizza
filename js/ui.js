@@ -54,7 +54,7 @@ function showModal() {
 function toast(t) { const box = $('#toast'); if (!box || !t) return; const d = document.createElement('div'); d.className = 'tst'; d.textContent = nbsp(String(t).replace(/<[^>]+>/g, '')); box.appendChild(d); while (box.children.length > 2) box.firstChild.remove(); setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 300); }, clamp(1800 + d.textContent.length * 32, 2600, 6000)); }
 function flushNotes() { if (Q[0] && Q[0].full) return; const n = NOTES.splice(0); n.slice(-3).forEach(toast); }
 function open1(m) { if (m) { Q.unshift(m); showModal(); } }
-function done1(r) { flushNotes(); if (typeof r === 'string' && r) Q.unshift({cat: 'act', title: 'Ce mois-ci', res: r}); else if (r && r.title) Q.unshift(r); checkGoal(); flushNotes(); if (S) save(); render(); }
+function done1(r) { flushNotes(); if (typeof r === 'string' && r) Q.unshift({cat: 'act', title: 'Ce mois-ci', res: r}); else if (r && (r.title || r.full)) Q.unshift(r); checkGoal(); flushNotes(); if (S) save(); render(); }
 function vals() { const v = {}; document.querySelectorAll('#modal input[data-k],#modal textarea[data-k]').forEach(i => { v[i.dataset.k] = i.value; }); return v; }
 function choose(i) {
   const m = Q[0]; if (!m || !m.choices) return; const c = m.choices[i]; if (!c || c.dis) return; auGo(); sfx('tap'); let r = null; try { r = c.f ? c.f(vals()) : null; } catch (e) { console.error(e); toast('Oups : ' + e.message); r = null; }
