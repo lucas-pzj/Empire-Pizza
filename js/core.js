@@ -89,14 +89,14 @@ const mkDebt = (a, r, m, who) => { const q = r / 12; S.debt = {a, r, pay: Math.r
 function baseState(o) {
   S = {v: VERSION, gid: Math.random().toString(36).slice(2, 10) + Date.now().toString(36), name: o.name || 'Lucas', sur: o.sur || 'Royer', g: o.g || 'h', look: o.look || 0, start: o.start, city: o.city || 'romans', nm: o.nm || 'Chez Royer',
     y: START_YEAR, m: 0, t: 0, age: 20, cash: 400, debt: null, hype: 4, resp: 8, happy: 64, stress: 16, health: 88, louche: 0, sk: {pate: 14, gout: 16, gestion: 12, route: 14}, wk: 4, used: {},
-    job: null, shops: [], menu: [], voie: {far: 1, tom: 1}, zones: ZOK.map(k => ({k, me: 0, sc: 0, pr: 0})), liv: {sc: 0, app: {}, gar: 0}, lou: {bl: 0, faux: 0, noir: 0}, maf: {rel: 0, st: 0}, riv: {pow: 34, rel: -8, st: 0}, conc: {lv: 0, w: 0, last: -9}, fr: {n: 0, q: 70, on: 0}, rch: [],
+    job: null, shops: [], menu: [], voie: {far: 1, tom: 1}, zones: ZOK.map(k => ({k, me: 0, sc: 0, pr: 0})), liv: {sc: 0, app: {}, gar: 0}, lou: {bl: 0, faux: 0, noir: 0}, maf: {rel: 0, st: 0}, riv: {pow: 34, rel: -8, st: 0}, conc: {lv: 0, w: 0, last: -9}, fr: {n: 0, q: 70, on: 0}, rch: [], rec: [], sec: [], gre: null, lbo: null,
     crew: [], pros: [], links: {}, sms: [], log: [], ach: {}, flags: {}, seen: {}, stat: {}, mon: {}, last: null, hist: {cash: [], ca: []}, goal: 0, news: null,
     mum: 70, nonna: 60, love: null, kids: [], house: 0, car: 0, over: false, savedAt: 0, tab: 'home', diff: o.diff == null ? 1 : +o.diff};
   return S;
 }
 function newGame(o) {
   baseState(o); const c = CITIES[S.city].n;
-  if (o.start === 'l') { S.age = 19; S.cash = 420; S.car = 1; S.sk.route = 30; S.job = {b: o.ens || 'domi', tr: 'l', g: 0, p: 20, t: 0}; S.flags.b0 = S.job.b; logm('Un casque trop grand, un scooter qui tousse. Premier soir chez ' + ENS[S.job.b].n + ', ' + aV(S.city) + '.'); }
+  if (o.start === 'l') { S.age = 19; S.cash = 420; S.car = 1; S.sk.route = 30; S.job = {b: o.ens || 'domi', tr: 'l', g: 0, p: 20, t: 0, v2: 1, sus: 0}; S.flags.b0 = S.job.b; logm('Un casque trop grand, un scooter qui tousse. Premier soir chez ' + ENS[S.job.b].n + ', ' + aV(S.city) + '.'); }
   else if (o.start === 'a') { S.age = 18; S.cash = 260; S.sk.pate = 24; S.sk.gout = 26; S.job = {b: 'gen', tr: 'a', g: 0, p: 20, t: 0}; logm(me('Gennaro t’a tendu un tablier. Il t’a {regardé|regardée} pétrir. Il a dit : « Bon. » C’était soit très bien, soit très mal.')); }
   else if (o.start === 'c') { S.age = 24; S.cash = 1500; S.sk.pate = 30; S.sk.gout = 26; S.shops.push(mkShop(0, S.city, {nm: S.nm, four: 1, prop: 60})); S.menu = [mkP({n: 'Margherita'}), mkP({n: 'Reine', ga: ['jamb', 'cham']})]; logm('Un camion rouge, deux recettes, un four qui chauffe trop à gauche. La place t’attend.'); }
   else { S.age = 27; S.cash = 5200; S.resp = 20; S.nonna = 78; S.sk.pate = 26; S.sk.gout = 32; S.sk.gestion = 20; S.shops.push(mkShop(1, S.city, {nm: S.nm, four: 2, prop: 38})); mkDebt(23800, 0.041, 72, 'la banque de Nonna'); S.menu = [mkP({n: 'Margherita', pa: 'napo', fr: 'fior'}), mkP({n: 'Napolitaine', ga: ['anch', 'oliv']}), mkP({n: 'La Reine fatiguée', pa: 'surg', ga: ['jamb', 'cham', 'mais', 'oliv', 'oeuf']})]; logm('Nonna Assunta a posé les clés sur la table. Puis la dette. Puis des biscuits.'); }
@@ -110,9 +110,11 @@ const df = () => DIF[S && S.diff != null ? S.diff : 1], rchP = r => Math.round(r
 // ---------- Compatibilité des sauvegardes ----------
 function ensure(o) {
   if (!o || typeof o !== 'object' || !o.name || !Array.isArray(o.menu) || !Array.isArray(o.shops) || !Array.isArray(o.zones) || !o.sk || o.sk.pate == null) return null;
-  const d = {links: {}, sms: [], log: [], ach: {}, flags: {}, seen: {}, stat: {}, mon: {}, used: {}, hist: {cash: [], ca: []}, crew: [], pros: [], rch: [], kids: [], voie: {far: 1, tom: 1}, liv: {sc: 0, app: {}, gar: 0}, lou: {bl: 0, faux: 0, noir: 0}, maf: {rel: 0, st: 0}, riv: {pow: 34, rel: -8, st: 0}, conc: {lv: 0, w: 0, last: -9}, fr: {n: 0, q: 70, on: 0}};
+  const d = {links: {}, sms: [], log: [], ach: {}, flags: {}, seen: {}, stat: {}, mon: {}, used: {}, hist: {cash: [], ca: []}, crew: [], pros: [], rch: [], rec: [], sec: [], kids: [], voie: {far: 1, tom: 1}, liv: {sc: 0, app: {}, gar: 0}, lou: {bl: 0, faux: 0, noir: 0}, maf: {rel: 0, st: 0}, riv: {pow: 34, rel: -8, st: 0}, conc: {lv: 0, w: 0, last: -9}, fr: {n: 0, q: 70, on: 0}};
   for (const k in d) { if (o[k] == null) o[k] = d[k]; else if (typeof d[k] === 'object' && !Array.isArray(d[k])) o[k] = Object.assign({}, d[k], o[k]); }
-  o.menu = o.menu.filter(p => p && BAS[p.ba] && PAT[p.pa] && FRO[p.fr] && Array.isArray(p.ga)); for (const p of o.menu) p.ga = p.ga.filter(k => GA[k]); o.shops = o.shops.filter(s => SH[s.k] && CITIES[s.c]); if (!o.gid) o.gid = 'p' + hsh(o.name + o.sur + o.start); return o;
+  o.menu = o.menu.filter(p => p && BAS[p.ba] && PAT[p.pa] && FRO[p.fr] && Array.isArray(p.ga)); for (const p of o.menu) p.ga = p.ga.filter(k => GA[k]); o.shops = o.shops.filter(s => SH[s.k] && CITIES[s.c] && (!s.en || ENS[s.en]));
+  // les anciennes carrières : à partir de manager, on travaillait déjà en magasin
+  if (o.job && !GRT[o.job.tr] || o.job && o.job.b !== 'gen' && !ENS[o.job.b]) o.job = null; if (o.job && o.job.tr === 'l' && o.job.g > 2 && !o.job.v2) o.job.tr = 'm'; if (o.job) { o.job.v2 = 1; o.job.g = clamp(+o.job.g || 0, 0, GRT[o.job.tr].length - 1); } if (!o.gid) o.gid = 'p' + hsh(o.name + o.sur + o.start); return o;
 }
 
 // ---------- Sauvegardes (navigateur + compte) ----------
@@ -120,7 +122,7 @@ const SKEY = n => 'empire-pizza-slot-' + n, SLOTKEY = 'empire-pizza-slot';
 // En ligne : une copie par emplacement, jamais écrite tant qu'on n'a pas réussi à lire ce qui s'y trouve déjà.
 const CLOUD = {db: null, id: null, state: 'off', timer: null, tslot: 0, saves: {}, ok: {}, busy: {}, next: {}, last: {}, wiped: {}, s0: 0};
 try { SLOT = Math.min(NSLOT, Math.max(1, +localStorage.getItem(SLOTKEY) || 1)); } catch (e) {}
-function statusOf(o) { const T = o.shops.length ? Math.max(...o.shops.map(s => s.k)) : -1; return o.shops.length > 1 ? o.nm + ', ' + plur(o.shops.length, 'adresse') : o.shops.length ? o.nm + ', ' + SH[T].s.toLowerCase() : o.job ? grN(o.job, o.g) + (o.job.b === 'gen' ? ' chez Gennaro' : ' chez ' + ENS[o.job.b].n) : 'Entre deux fournées'; }
+function statusOf(o) { const T = o.shops.length ? Math.max(...o.shops.map(s => s.k)) : -1; return o.shops.length > 1 ? o.nm + ', ' + plur(o.shops.length, 'adresse') : o.shops.length ? o.nm + ', ' + SH[T].s.toLowerCase() : o.job ? grN(o.job, o.g) + (o.job.b === 'gen' ? ' chez Gennaro' : ' chez ' + ENS[o.job.b].n) : (o.rch || []).length ? 'À la tête ' + de(RCH.find(r => r.k === o.rch[o.rch.length - 1]).n) : 'Entre deux fournées'; }
 function summary(o) { if (!o) return null; return {name: o.name + ' ' + o.sur, age: o.age, date: cap1(MOIS[o.m]) + ' ' + o.y, cash: o.cash, st: statusOf(o), savedAt: o.savedAt || 0, over: !!o.over}; }
 function localRead(n) { try { const t = localStorage.getItem(SKEY(n)); return t ? ensure(JSON.parse(t)) : null; } catch (e) { return null; } }
 function readSlot(n) { const a = localRead(n), b = CLOUD.saves[n] || null; if (a && b) return (b.savedAt || 0) > (a.savedAt || 0) ? b : a; return a || b; }
