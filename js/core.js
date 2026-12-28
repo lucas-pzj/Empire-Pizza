@@ -100,7 +100,7 @@ function newGame(o) {
   else if (o.start === 'a') { S.age = 18; S.cash = 260; S.sk.pate = 24; S.sk.gout = 26; S.job = {b: 'gen', tr: 'a', g: 0, p: 20, t: 0}; logm(me('Gennaro t’a tendu un tablier. Il t’a {regardé|regardée} pétrir. Il a dit : « Bon. » C’était soit très bien, soit très mal.')); }
   else if (o.start === 'c') { S.age = 24; S.cash = 1500; S.sk.pate = 30; S.sk.gout = 26; S.shops.push(mkShop(0, S.city, {nm: S.nm, four: 1, prop: 60})); S.menu = [mkP({n: 'Margherita'}), mkP({n: 'Reine', ga: ['jamb', 'cham']})]; logm('Un camion rouge, deux recettes, un four qui chauffe trop à gauche. La place t’attend.'); }
   else { S.age = 27; S.cash = 5200; S.resp = 20; S.nonna = 78; S.sk.pate = 26; S.sk.gout = 32; S.sk.gestion = 20; S.shops.push(mkShop(1, S.city, {nm: S.nm, four: 2, prop: 38})); mkDebt(23800, 0.041, 72, 'la banque de Nonna'); S.menu = [mkP({n: 'Margherita', pa: 'napo', fr: 'fior'}), mkP({n: 'Napolitaine', ga: ['anch', 'oliv']}), mkP({n: 'La Reine fatiguée', pa: 'surg', ga: ['jamb', 'cham', 'mais', 'oliv', 'oeuf']})]; logm('Nonna Assunta a posé les clés sur la table. Puis la dette. Puis des biscuits.'); }
-  for (const p of S.menu) p.px = pxAuto(p); if (S.job && S.job.tr === 'a') S.menu = []; S.pros = [mkGen({}), mkGen({})]; S.wk = S.job ? 2 : 4; S.cashStart = S.cash; S.news = {t: pick(NEWS0)}; S.hist.cash.push(Math.round(S.cash)); newSms(); return S;
+  for (const p of S.menu) p.px = pxAuto(p); if (S.job && S.job.tr === 'a') S.menu = []; S.pros = [mkGen({}), mkGen({})]; S.wk = S.job ? 2 : 4; S.cashStart = S.cash; S.news = {t: pick(NEWS0)}; S.hist.cash.push(Math.round(S.cash)); newSms(); lienInit(); return S;
 }
 
 // ---------- Trois niveaux, à changer quand on veut ----------

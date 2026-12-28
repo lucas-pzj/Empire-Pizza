@@ -207,3 +207,11 @@ body.lock #toast{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}html.
 .tri{display:inline-block;width:0;height:0;margin-left:9px;border-left:12px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;vertical-align:1px}
 .sms .smoi{background:var(--pl);color:#fff;margin-left:auto;width:fit-content;max-width:88%}
 .fb1>.em{height:60px;display:grid;place-items:center;font-size:40px}
+
+/* les gens */
+.fb1{position:relative}.lbd{position:absolute;top:-5px;right:4px;font-style:normal;font-size:19px;line-height:1}.fam+.lbl{margin-top:15px}.lbl+.fam{margin-top:7px}
+
+/* avis et mode d'emploi */
+.avi{padding:11px 0;border-top:1px solid var(--line)}.avi:first-of-type{border-top:0;padding-top:0}.avi>div{display:flex;justify-content:space-between;align-items:center}.avi small{color:var(--mut);font-size:14px}.avi p{margin:4px 0 8px}.avi .avr{border-left:3px solid var(--pl);padding-left:10px;color:var(--mut)}.avi .act{min-height:44px;padding:6px 12px}.stars{color:#f0a22e;letter-spacing:1px;font-size:18px}.stars i{color:var(--line);font-style:normal}
+.riv.moi1{grid-template-columns:auto 1fr;align-items:center}
+.riv>.rp{flex:none}
